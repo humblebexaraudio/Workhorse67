@@ -1,0 +1,106 @@
+name: Build installers
+
+# Optional repository secrets for a signed, notarized Mac installer:
+#   MACOS_CERTS_P12        base64 of a .p12 holding "Developer ID Application" and "Developer ID Installer"
+#   MACOS_CERTS_PASSWORD   password of that .p12
+#   APP_CERT               e.g. "Developer ID Application: Your Name (TEAMID)"
+#   INST_CERT              e.g. "Developer ID Installer: Your Name (TEAMID)"
+#   NOTARY_APPLE_ID, NOTARY_PASSWORD (app-specific), NOTARY_TEAM_ID
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build-tests -DWORKHORSE_TESTS_ONLY=ON && cmake --build build-tests
+      - run: ./build-tests/workhorse_tests
+
+  guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install reportlab pillow && python3 docs/make_user_guide.py
+      - uses: actions/upload-artifact@v4
+        with: { name: Workhorse67-User-Guide, path: "docs/Workhorse 67 User Guide.pdf" }
+
+  macos:
+    needs: [tests, guide]
+    runs-on: macos-14
+    env:
+      HAS_CERTS: ${{ secrets.MACOS_CERTS_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Workhorse67-User-Guide, path: docs }
+      - name: Build (universal, macOS 12.7+)
+        run: |
+          cmake -B build -G Xcode
+          cmake --build build --config Release -- -quiet
+      - name: Validate AU
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build/Workhorse_artefacts/Release/AU/Workhorse 67.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx Wh67 Hmbx
+      - name: Import signing certificates
+        if: ${{ env.HAS_CERTS == 'true' }}
+        env:
+          P12: ${{ secrets.MACOS_CERTS_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERTS_PASSWORD }}
+        run: |
+          echo "$P12" | base64 --decode > certs.p12
+          security create-keychain -p ci build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p ci build.keychain
+          security import certs.p12 -k build.keychain -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/productbuild
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci build.keychain
+      - name: Make installer
+        env:
+          APP_CERT: ${{ secrets.APP_CERT }}
+          INST_CERT: ${{ secrets.INST_CERT }}
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+          NOTARY_TEAM_ID: ${{ secrets.NOTARY_TEAM_ID }}
+        run: |
+          if [ -n "$NOTARY_APPLE_ID" ]; then
+            xcrun notarytool store-credentials workhorse-notary --apple-id "$NOTARY_APPLE_ID" --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID"
+            export NOTARY_PROFILE=workhorse-notary
+          fi
+          ./installer/macos/make_installer.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: Workhorse67-macOS, path: dist/*.pkg }
+
+  windows:
+    needs: [tests, guide]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Workhorse67-User-Guide, path: docs }
+      - name: Build (VST3 + Standalone)
+        run: |
+          cmake -B build -G "Visual Studio 17 2022" -A x64
+          cmake --build build --config Release
+      - name: Make installer
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\windows\Workhorse67.iss
+      - uses: actions/upload-artifact@v4
+        with: { name: Workhorse67-Windows, path: dist/*.exe }
+
+  ios:
+    needs: tests
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build AUv3 + app (unsigned, compile check)
+        run: |
+          cmake -B build-ios -G Xcode -DCMAKE_SYSTEM_NAME=iOS
+          xcodebuild -project build-ios/Workhorse.xcodeproj -scheme Workhorse_Standalone -configuration Release \
+            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO -quiet build

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Workhorse 67 by Humble Bexar Audio</title>
+    <organization>com.humblebexaraudio</organization>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <readme file="readme.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <allowed-os-versions><os-version min="12.7"/></allowed-os-versions>
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="guide"/>
+    </choices-outline>
+    <choice id="au" title="Audio Unit (Logic Pro, GarageBand, Ableton Live, Studio One…)" start_selected="true">
+        <pkg-ref id="com.humblebexaraudio.workhorse67.au"/>
+    </choice>
+    <choice id="vst3" title="VST3 (Ableton Live, Cubase, Reaper, Studio One, FL Studio, Bitwig…)" start_selected="true">
+        <pkg-ref id="com.humblebexaraudio.workhorse67.vst3"/>
+    </choice>
+    <choice id="guide" title="User Guide (PDF)" start_selected="true">
+        <pkg-ref id="com.humblebexaraudio.workhorse67.guide"/>
+    </choice>
+    <pkg-ref id="com.humblebexaraudio.workhorse67.au">au.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.workhorse67.vst3">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.workhorse67.guide">guide.pkg</pkg-ref>
+</installer-gui-script>

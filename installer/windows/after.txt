@@ -1,0 +1,6 @@
+Workhorse 67 is installed.
+
+Open your DAW, rescan plug-ins if it doesn't scan automatically, and add
+Humble Bexar Audio > Workhorse 67 to a track or bus.
+
+The user guide is in the Start menu under Humble Bexar Audio > Workhorse 67.

@@ -1,0 +1,7 @@
+Workhorse 67 - Variable-Mu Limiter, by Humble Bexar Audio
+
+This installs:
+  - the VST3 plug-in in C:\Program Files\Common Files\VST3
+  - the standalone app and the user guide in C:\Program Files\Humble Bexar Audio\Workhorse 67
+
+Close your DAW before continuing. Windows 10 or 11 (64-bit) is required.

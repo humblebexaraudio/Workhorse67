@@ -1,0 +1,7 @@
+Fonts embedded in Workhorse 67 and its user guide
+
+Liberation Sans (Bold, Regular, Italic) and Liberation Serif (Bold), version 2.1
+  SIL Open Font License 1.1 — https://openfontlicense.org
+DejaVu Sans Condensed Bold
+  Bitstream Vera / DejaVu license (permissive; free to embed and redistribute)
+  https://dejavu-fonts.github.io/License.html
