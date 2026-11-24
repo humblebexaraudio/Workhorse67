@@ -1,6 +1,6 @@
 ; Inno Setup 6 script. Run after a Release build:  iscc installer\windows\Workhorse67.iss
 #define AppName "Workhorse 67"
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 #define Company "Humble Bexar Audio"
 #define Art "..\..\build\Workhorse_artefacts\Release"
 

@@ -17,6 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FONTS = os.path.join(ROOT, "Resources", "fonts")
 IMG = os.path.join(HERE, "images")
+
+# Humble Bexar bear head icon, centred at the top of the cover page (Humble-Bexar-Logo-Options.md)
+BEAR_ICON = os.path.join(os.path.dirname(HERE), "Resources", "logo", "humble-bexar-bear-head-icon.png")
 OUT = os.path.join(HERE, "Workhorse 67 User Guide.pdf")
 
 pdfmetrics.registerFont(TTFont("Body", os.path.join(FONTS, "LiberationSans-Regular.ttf")))
@@ -61,7 +64,7 @@ def cover_deco(c, doc):
     c.saveState()
     c.setFillColor(ACCENT); c.rect(0, H - 0.35 * inch, W, 0.35 * inch, stroke=0, fill=1)
     c.setFont("Body", 9); c.setFillColor(MUTED)
-    c.drawCentredString(W / 2, 0.55 * inch, "Version 1.0.0  ·  macOS 12.7 or later  ·  Windows 10/11  ·  iOS / iPadOS 13 or later")
+    c.drawCentredString(W / 2, 0.55 * inch, "Version 1.1.0  ·  macOS 12.7 or later  ·  Windows 10/11  ·  iOS / iPadOS 13 or later")
     c.restoreState()
 
 
@@ -95,7 +98,7 @@ def table(rows, widths, header=True):
 story = []
 
 # ---------------------------------------------------------------- cover
-story += [Spacer(1, 0.9 * inch),
+story += [Spacer(1, 0.15 * inch), Image(BEAR_ICON, width=1.05 * inch, height=1.05 * inch), Spacer(1, 0.15 * inch),
           P("WORKHORSE 67", ParagraphStyle("ct", parent=h1, fontSize=40, leading=46, alignment=TA_CENTER)),
           P("Variable-Mu Limiter", ParagraphStyle("cs", parent=h2, fontSize=16, alignment=TA_CENTER, textColor=MUTED)),
           P("User Guide", ParagraphStyle("cg", parent=body, fontSize=12, alignment=TA_CENTER, textColor=MUTED)),
@@ -131,7 +134,7 @@ story += [P("System requirements", h2),
 # ---------------------------------------------------------------- installing
 story += [P("Installing", h1), P("macOS", h2)]
 story += bullets([
-    "Quit your DAW, then double-click <b>Workhorse67-1.0.0-macOS.pkg</b> and follow the steps. "
+    "Quit your DAW, then double-click <b>Workhorse67-1.1.0-macOS.pkg</b> and follow the steps. "
     "<b>Customize</b> lets you choose AU, VST3 and the user guide separately.",
     "The plug-ins go to <i>/Library/Audio/Plug-Ins/Components</i> (AU) and <i>/Library/Audio/Plug-Ins/VST3</i>. "
     "This guide goes to <i>/Applications/Humble Bexar Audio</i>.",
@@ -142,7 +145,7 @@ story += bullets([
     "<b>Logic Pro → Settings → Plug-in Manager</b>, select it and click <b>Reset &amp; Rescan Selection</b>."])
 story += [P("Windows", h2)]
 story += bullets([
-    "Close your DAW and run <b>Workhorse67-1.0.0-Windows-Setup.exe</b>. If SmartScreen warns you, click "
+    "Close your DAW and run <b>Workhorse67-1.1.0-Windows-Setup.exe</b>. If SmartScreen warns you, click "
     "<b>More info → Run anyway</b>.",
     "The VST3 goes to <i>C:\\Program Files\\Common Files\\VST3</i>. The standalone app and this guide go to "
     "<i>C:\\Program Files\\Humble Bexar Audio\\Workhorse 67</i>, with Start menu shortcuts.",

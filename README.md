@@ -101,8 +101,8 @@ cmake --build build-tests
 ```
 
 ## Installers
-- **macOS:** after a Release build, `./installer/macos/make_installer.sh` → `dist/Workhorse67-1.0.0-macOS.pkg` (AU, VST3 and guide for all users, with Customize). Unsigned works but needs Control-click → Open or **Open Anyway** in Privacy & Security (Security & Privacy on macOS 12). For no warnings set `APP_CERT`, `INST_CERT` and `NOTARY_PROFILE` (see the script header).
-- **Windows:** `iscc installer\windows\Workhorse67.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)) → `dist\Workhorse67-1.0.0-Windows-Setup.exe` (VST3, standalone, guide, Start menu shortcuts, uninstaller).
+- **macOS:** after a Release build, `./installer/macos/make_installer.sh` → `dist/Workhorse67-1.1.0-macOS.pkg` (AU, VST3 and guide for all users, with Customize). Unsigned works but needs Control-click → Open or **Open Anyway** in Privacy & Security (Security & Privacy on macOS 12). For no warnings set `APP_CERT`, `INST_CERT` and `NOTARY_PROFILE` (see the script header).
+- **Windows:** `iscc installer\windows\Workhorse67.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)) → `dist\Workhorse67-1.1.0-Windows-Setup.exe` (VST3, standalone, guide, Start menu shortcuts, uninstaller).
 - **GitHub (no Mac or PC needed):** push this folder; `.github/workflows/build.yml` runs the tests, builds the guide, then the macOS `.pkg` (checked with auval), the Windows setup `.exe`, and an unsigned iOS compile check. Download from the run's **Artifacts**. Signing secrets are listed at the top of the workflow.
 
 ## Customizing

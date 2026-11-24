@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 #include "BinaryData.h"
+#include "BexarLogo.h"
 
 using namespace juce;
 
@@ -872,8 +873,12 @@ void Panel::renderBackground (float scale)
             g.setImageResamplingQuality (Graphics::highResamplingQuality);
             g.drawImage (badge, r, RectanglePlacement::stretchToFit);
         }
-        print (g, pal, "HUMBLE BEXAR AUDIO", { r.getCentreX() - 80.0f, r.getBottom() + 6.0f, 160.0f, 14.0f },
-               ui::font (ui::FontKind::Sans, 10.5f).withExtraKerningFactor (0.22f));
+        // [bear] HUMBLE BEXAR AUDIO. Silver, Olive and Aged Copper are light and mid-tone finishes: black-filled bear on all.
+        const auto brandFont = ui::font (ui::FontKind::Sans, 10.5f).withExtraKerningFactor (0.22f);
+        const auto textArea = bexar::drawBearBeforeLabel (g, "HUMBLE BEXAR AUDIO", brandFont,
+                                                          { r.getCentreX() - 90.0f, r.getBottom() + 6.0f, 180.0f, 14.0f },
+                                                          Justification::centred, false);
+        print (g, pal, "HUMBLE BEXAR AUDIO", textArea, brandFont);
     }
 
     print (g, pal, "FINISH", { 54.0f, 538.0f, 80.0f, 14.0f }, ui::font (ui::FontKind::Sans, 10.5f).withExtraKerningFactor (0.25f), Justification::centredLeft);

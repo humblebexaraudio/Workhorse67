@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds dist/Workhorse67-1.0.0-macOS.pkg (AU + VST3 + user guide, for all users).
+# Builds dist/Workhorse67-1.1.0-macOS.pkg (AU + VST3 + user guide, for all users).
 # Run after:  cmake -B build -G Xcode && cmake --build build --config Release
 #
 # Optional signing / notarization (paid Apple Developer account):
@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 NAME="Workhorse 67"
 ART="build/Workhorse_artefacts/Release"
 STAGE="build/pkg"

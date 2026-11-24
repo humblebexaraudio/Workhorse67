@@ -10,7 +10,7 @@ else()
     endif()
 endif()
 
-project (Workhorse VERSION 1.0.0 LANGUAGES C CXX)
+project (Workhorse VERSION 1.1.0 LANGUAGES C CXX)
 
 set (CMAKE_CXX_STANDARD 17)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -100,6 +100,13 @@ target_compile_definitions (Workhorse PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 
+# Humble Bexar bear head logo for the faceplate label (Source/BexarLogo.h)
+juce_add_binary_data(WorkhorseBexarLogoData HEADER_NAME BexarLogoData.h NAMESPACE BexarLogoData SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head.png
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head-cream.png)
+set_target_properties(WorkhorseBexarLogoData PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(Workhorse PRIVATE WorkhorseBexarLogoData)
+
 target_link_libraries (Workhorse
     PRIVATE
         WorkhorseBinaryData
@@ -115,6 +122,7 @@ target_link_libraries (Workhorse
 #===============================================================================
 if (WORKHORSE_SNAPSHOT)
     juce_add_console_app (workhorse_snapshot PRODUCT_NAME "workhorse_snapshot")
+    target_link_libraries(workhorse_snapshot PRIVATE WorkhorseBexarLogoData)
     target_sources (workhorse_snapshot PRIVATE
         tools/snapshot.cpp
         Source/PluginProcessor.cpp
