@@ -31,7 +31,7 @@ jobs:
 
   macos:
     needs: [tests, guide]
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       HAS_CERTS: ${{ secrets.MACOS_CERTS_P12 != '' }}
     steps:
@@ -85,18 +85,22 @@ jobs:
         with: { name: Workhorse67-User-Guide, path: docs }
       - name: Build (VST3 + Standalone)
         run: |
-          cmake -B build -G "Visual Studio 17 2022" -A x64
+          # no -G: CMake picks the newest Visual Studio installed on the runner
+          cmake -B build -A x64
           cmake --build build --config Release
       - name: Make installer
         run: |
           choco install innosetup -y --no-progress
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\windows\Workhorse67.iss
+          $iscc = Get-ChildItem "C:\Program Files*\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) { $iscc = Get-Command iscc -ErrorAction Stop }
+          & $iscc.FullName installer\windows\Workhorse67.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with: { name: Workhorse67-Windows, path: dist/*.exe }
 
   ios:
     needs: tests
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build AUv3 + app (unsigned, compile check)

@@ -71,7 +71,7 @@ cmake --build build --config Release
 
 The build copies `Workhorse 67.component` (AU) and `Workhorse 67.vst3` into `~/Library/Audio/Plug-Ins/`. The standalone app is in `build/Workhorse_artefacts/Release/Standalone/`. The binary is universal (Apple Silicon + Intel) and runs on **macOS 12.7 (Monterey) or later**.
 
-**Windows:** `cmake -B build` then `cmake --build build --config Release` with Visual Studio 2022 builds the VST3 and standalone app. Pick formats with `-DWORKHORSE_FORMATS="VST3;Standalone"`.
+**Windows:** `cmake -B build` then `cmake --build build --config Release` with Visual Studio 2022 or newer builds the VST3 and standalone app. Pick formats with `-DWORKHORSE_FORMATS="VST3;Standalone"`.
 
 ### Validate and load in Logic
 ```bash
